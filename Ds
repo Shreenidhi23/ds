@@ -1,6 +1,5 @@
 import random
 import time
-import matplotlib.pyplot as plt
 
 # ---------------- Sorting Algorithms ---------------- #
 def merge_sort(arr):
@@ -25,7 +24,6 @@ def merge(left, right):
     result.extend(right[j:])
     return result
 
-
 def quick_sort(arr):
     if len(arr) <= 1:
         return arr
@@ -34,7 +32,6 @@ def quick_sort(arr):
     mid = [x for x in arr if x == pivot]
     right = [x for x in arr if x > pivot]
     return quick_sort(left) + mid + quick_sort(right)
-
 
 def heapify(arr, n, i):
     largest = i
@@ -66,24 +63,12 @@ def measure_time(func, data):
     end = time.time()
     return end - start
 
-sizes = [1000, 5000, 10000, 20000, 30000]
-merge_times, quick_times, heap_times = [], [], []
+sizes = [1000, 5000, 10000, 20000]
+print(f"{'Size':<10}{'Merge Sort':<15}{'Quick Sort':<15}{'Heap Sort':<15}")
 
 for size in sizes:
     dataset = [random.randint(0, 100000) for _ in range(size)]
-    
-    merge_times.append(measure_time(merge_sort, dataset))
-    quick_times.append(measure_time(quick_sort, dataset))
-    heap_times.append(measure_time(heap_sort, dataset))
-
-# ---------------- Plot Results ---------------- #
-plt.figure(figsize=(10,6))
-plt.plot(sizes, merge_times, marker='o', label="Merge Sort")
-plt.plot(sizes, quick_times, marker='s', label="Quick Sort")
-plt.plot(sizes, heap_times, marker='^', label="Heap Sort")
-plt.xlabel("Dataset Size")
-plt.ylabel("Execution Time (seconds)")
-plt.title("Sorting Algorithm Comparison on Large Datasets")
-plt.legend()
-plt.grid(True)
-plt.show()
+    t_merge = measure_time(merge_sort, dataset)
+    t_quick = measure_time(quick_sort, dataset)
+    t_heap = measure_time(heap_sort, dataset)
+    print(f"{size:<10}{t_merge:<15.6f}{t_quick:<15.6f}{t_heap:<15.6f}")
