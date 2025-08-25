@@ -1,0 +1,87 @@
+ 1 | import random
+ 2 | import time
+ 3 | import matplotlib.pyplot as plt
+ 4 |
+ 5 | # ---------------- Sorting Algorithms ---------------- #
+ 6 | def merge_sort(arr):
+ 7 |     if len(arr) <= 1:
+ 8 |         return arr
+ 9 |     mid = len(arr)//2
+10 |     left = merge_sort(arr[:mid])
+11 |     right = merge_sort(arr[mid:])
+12 |     return merge(left, right)
+13 |
+14 | def merge(left, right):
+15 |     result = []
+16 |     i = j = 0
+17 |     while i < len(left) and j < len(right):
+18 |         if left[i] <= right[j]:
+19 |             result.append(left[i])
+20 |             i += 1
+21 |         else:
+22 |             result.append(right[j])
+23 |             j += 1
+24 |     result.extend(left[i:])
+25 |     result.extend(right[j:])
+26 |     return result
+27 |
+28 | def quick_sort(arr):
+29 |     if len(arr) <= 1:
+30 |         return arr
+31 |     pivot = arr[len(arr)//2]
+32 |     left = [x for x in arr if x < pivot]
+33 |     mid = [x for x in arr if x == pivot]
+34 |     right = [x for x in arr if x > pivot]
+35 |     return quick_sort(left) + mid + quick_sort(right)
+36 |
+37 | def heapify(arr, n, i):
+38 |     largest = i
+39 |     l = 2*i + 1
+40 |     r = 2*i + 2
+41 |
+42 |     if l < n and arr[l] > arr[largest]:
+43 |         largest = l
+44 |     if r < n and arr[r] > arr[largest]:
+45 |         largest = r
+46 |
+47 |     if largest != i:
+48 |         arr[i], arr[largest] = arr[largest], arr[i]
+49 |         heapify(arr, n, largest)
+50 |
+51 | def heap_sort(arr):
+52 |     n = len(arr)
+53 |     for i in range(n//2 - 1, -1, -1):
+54 |         heapify(arr, n, i)
+55 |     for i in range(n-1, 0, -1):
+56 |         arr[i], arr[0] = arr[0], arr[i]
+57 |         heapify(arr, i, 0)
+58 |     return arr
+59 |
+60 | # ---------------- Performance Testing ---------------- #
+61 | def measure_time(func, data):
+62 |     start = time.time()
+63 |     func(data.copy())
+64 |     end = time.time()
+65 |     return end - start
+66 |
+67 | sizes = [1000, 5000, 10000, 20000, 30000]
+68 | merge_times, quick_times, heap_times = [], [], []
+69 |
+70 | for size in sizes:
+71 |     dataset = [random.randint(0, 100000) for _ in range(size)]
+72 |
+73 |     merge_times.append(measure_time(merge_sort, dataset))
+74 |     quick_times.append(measure_time(quick_sort, dataset))
+75 |     heap_times.append(measure_time(heap_sort, dataset))
+76 |
+77 | # ---------------- Plot Results ---------------- #
+78 | plt.figure(figsize=(10,6))
+79 | plt.plot(sizes, merge_times, marker='o', label="Merge Sort")
+80 | plt.plot(sizes, quick_times, marker='s', label="Quick Sort")
+81 | plt.plot(sizes, heap_times, marker='^', label="Heap Sort")
+82 | plt.xlabel("Dataset Size")
+83 | plt.ylabel("Execution Time (seconds)")
+84 | plt.title("Sorting Algorithm Comparison on Large Datasets")
+85 | plt.legend()
+86 | plt.grid(True)
+87 | plt.show()
